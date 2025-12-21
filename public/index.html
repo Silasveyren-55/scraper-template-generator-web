@@ -1,0 +1,829 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Web Scraper Template Generator</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark.min.css">
+    <style>
+        :root {
+            --primary: #6366f1;
+            --primary-dark: #4f46e5;
+            --secondary: #10b981;
+            --background: #0f172a;
+            --surface: #1e293b;
+            --surface-light: #334155;
+            --text: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #475569;
+            --error: #ef4444;
+            --warning: #f59e0b;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--background);
+            color: var(--text);
+            min-height: 100vh;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 3rem;
+            padding-bottom: 2rem;
+            border-bottom: 1px solid var(--border);
+        }
+        
+        h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 0.5rem;
+        }
+        
+        .subtitle {
+            color: var(--text-muted);
+            font-size: 1.1rem;
+        }
+        
+        .main-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+        }
+        
+        @media (max-width: 1024px) {
+            .main-content {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        .panel {
+            background: var(--surface);
+            border-radius: 12px;
+            padding: 1.5rem;
+            border: 1px solid var(--border);
+        }
+        
+        .panel-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid var(--border);
+        }
+        
+        .panel-title {
+            font-size: 1.25rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .form-group {
+            margin-bottom: 1.25rem;
+        }
+        
+        label {
+            display: block;
+            font-weight: 500;
+            margin-bottom: 0.5rem;
+            color: var(--text);
+        }
+        
+        .label-hint {
+            font-weight: 400;
+            color: var(--text-muted);
+            font-size: 0.85rem;
+        }
+        
+        input[type="text"],
+        input[type="number"],
+        input[type="url"],
+        select,
+        textarea {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            background: var(--surface-light);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            color: var(--text);
+            font-family: inherit;
+            font-size: 0.95rem;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+        
+        input:focus,
+        select:focus,
+        textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.2);
+        }
+        
+        textarea {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.85rem;
+            resize: vertical;
+            min-height: 120px;
+        }
+        
+        .checkbox-group {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+        
+        input[type="checkbox"] {
+            width: 20px;
+            height: 20px;
+            accent-color: var(--primary);
+            cursor: pointer;
+        }
+        
+        .checkbox-label {
+            cursor: pointer;
+            user-select: none;
+        }
+        
+        .url-list {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+        
+        .url-item {
+            display: flex;
+            gap: 0.5rem;
+        }
+        
+        .url-item input {
+            flex: 1;
+        }
+        
+        .btn {
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: 8px;
+            font-family: inherit;
+            font-size: 0.95rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background: var(--primary-dark);
+            transform: translateY(-1px);
+        }
+        
+        .btn-secondary {
+            background: var(--surface-light);
+            color: var(--text);
+            border: 1px solid var(--border);
+        }
+        
+        .btn-secondary:hover {
+            background: var(--border);
+        }
+        
+        .btn-success {
+            background: var(--secondary);
+            color: white;
+        }
+        
+        .btn-success:hover {
+            background: #059669;
+        }
+        
+        .btn-sm {
+            padding: 0.5rem 0.75rem;
+            font-size: 0.85rem;
+        }
+        
+        .btn-icon {
+            padding: 0.5rem;
+            background: transparent;
+            color: var(--text-muted);
+        }
+        
+        .btn-icon:hover {
+            color: var(--text);
+            background: var(--surface-light);
+        }
+        
+        .actions {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1.5rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid var(--border);
+        }
+        
+        .code-preview {
+            background: #0d1117;
+            border-radius: 8px;
+            overflow: hidden;
+            max-height: 600px;
+            overflow-y: auto;
+        }
+        
+        .code-preview pre {
+            margin: 0;
+            padding: 1rem;
+        }
+        
+        .code-preview code {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.85rem;
+            line-height: 1.5;
+        }
+        
+        .tabs {
+            display: flex;
+            gap: 0.25rem;
+            background: var(--surface-light);
+            padding: 0.25rem;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+        }
+        
+        .tab {
+            padding: 0.5rem 1rem;
+            border: none;
+            background: transparent;
+            color: var(--text-muted);
+            font-family: inherit;
+            font-size: 0.9rem;
+            cursor: pointer;
+            border-radius: 6px;
+            transition: all 0.2s;
+        }
+        
+        .tab:hover {
+            color: var(--text);
+        }
+        
+        .tab.active {
+            background: var(--primary);
+            color: white;
+        }
+        
+        .selector-builder {
+            background: var(--surface-light);
+            border-radius: 8px;
+            padding: 1rem;
+            margin-top: 0.5rem;
+        }
+        
+        .selector-item {
+            display: grid;
+            grid-template-columns: 1fr 2fr 1fr auto;
+            gap: 0.5rem;
+            margin-bottom: 0.75rem;
+            align-items: start;
+        }
+        
+        .selector-item input,
+        .selector-item select {
+            padding: 0.5rem 0.75rem;
+            font-size: 0.85rem;
+        }
+        
+        .status-bar {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: var(--surface);
+            border-top: 1px solid var(--border);
+            padding: 0.75rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.9rem;
+        }
+        
+        .status-indicator {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--secondary);
+        }
+        
+        .loading {
+            display: none;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .loading.active {
+            display: flex;
+        }
+        
+        .spinner {
+            width: 16px;
+            height: 16px;
+            border: 2px solid var(--border);
+            border-top-color: var(--primary);
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+        }
+        
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+        
+        .toast {
+            position: fixed;
+            bottom: 80px;
+            right: 2rem;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 1rem 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+            transform: translateY(100px);
+            opacity: 0;
+            transition: all 0.3s;
+            z-index: 1000;
+        }
+        
+        .toast.show {
+            transform: translateY(0);
+            opacity: 1;
+        }
+        
+        .toast.success {
+            border-color: var(--secondary);
+        }
+        
+        .toast.error {
+            border-color: var(--error);
+        }
+        
+        .row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+        
+        @media (max-width: 600px) {
+            .row {
+                grid-template-columns: 1fr;
+            }
+            .selector-item {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        .badge {
+            display: inline-block;
+            padding: 0.25rem 0.5rem;
+            background: var(--primary);
+            color: white;
+            border-radius: 4px;
+            font-size: 0.75rem;
+            font-weight: 500;
+        }
+        
+        .file-tabs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.25rem;
+            margin-bottom: 0;
+            background: #161b22;
+            padding: 0.5rem 0.5rem 0;
+            border-radius: 8px 8px 0 0;
+        }
+        
+        .file-tab {
+            padding: 0.5rem 1rem;
+            background: transparent;
+            border: none;
+            color: var(--text-muted);
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.8rem;
+            cursor: pointer;
+            border-radius: 6px 6px 0 0;
+            transition: all 0.2s;
+        }
+        
+        .file-tab:hover {
+            color: var(--text);
+            background: rgba(255, 255, 255, 0.05);
+        }
+        
+        .file-tab.active {
+            background: #0d1117;
+            color: var(--text);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🕷️ Web Scraper Template Generator</h1>
+            <p class="subtitle">Generate production-ready Apify actor templates in seconds</p>
+        </header>
+        
+        <div class="main-content">
+            <!-- Configuration Panel -->
+            <div class="panel">
+                <div class="panel-header">
+                    <h2 class="panel-title">
+                        <span>⚙️</span> Configuration
+                    </h2>
+                </div>
+                
+                <form id="generatorForm">
+                    <!-- Start URLs -->
+                    <div class="form-group">
+                        <label>Start URLs <span class="label-hint">(one per line)</span></label>
+                        <textarea id="startUrls" placeholder="https://example.com&#10;https://example.com/page2">https://example.com</textarea>
+                    </div>
+                    
+                    <!-- Crawler Type -->
+                    <div class="row">
+                        <div class="form-group">
+                            <label>Crawler Type</label>
+                            <select id="pageFunctionType">
+                                <option value="cheerio">CheerioCrawler (Static)</option>
+                                <option value="playwright">PlaywrightCrawler (Dynamic)</option>
+                                <option value="puppeteer">PuppeteerCrawler (Dynamic)</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>Language</label>
+                            <select id="language">
+                                <option value="javascript">JavaScript</option>
+                                <option value="typescript">TypeScript</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <!-- Data Extraction Selectors -->
+                    <div class="form-group">
+                        <label>Data Extraction Selectors</label>
+                        <div class="selector-builder" id="selectorBuilder">
+                            <div class="selector-item">
+                                <input type="text" placeholder="Field name" class="selector-name" value="title">
+                                <input type="text" placeholder="CSS selector" class="selector-css" value="h1">
+                                <select class="selector-attr">
+                                    <option value="textContent">Text Content</option>
+                                    <option value="href">href</option>
+                                    <option value="src">src</option>
+                                    <option value="content">content</option>
+                                    <option value="value">value</option>
+                                </select>
+                                <button type="button" class="btn btn-icon remove-selector" title="Remove">✕</button>
+                            </div>
+                        </div>
+                        <button type="button" class="btn btn-secondary btn-sm" id="addSelector" style="margin-top: 0.5rem;">
+                            + Add Selector
+                        </button>
+                    </div>
+                    
+                    <!-- Options -->
+                    <div class="row">
+                        <div class="form-group">
+                            <label>Max Concurrency</label>
+                            <input type="number" id="concurrency" value="10" min="1" max="100">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>Max Requests</label>
+                            <input type="number" id="maxRequestsPerCrawl" value="100" min="0">
+                        </div>
+                    </div>
+                    
+                    <!-- Checkboxes -->
+                    <div class="form-group">
+                        <div class="checkbox-group">
+                            <input type="checkbox" id="useApifyProxy" checked>
+                            <label class="checkbox-label" for="useApifyProxy">Use Apify Proxy</label>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <div class="checkbox-group">
+                            <input type="checkbox" id="followLinks">
+                            <label class="checkbox-label" for="followLinks">Follow Links (Pagination)</label>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group" id="linkSelectorGroup" style="display: none;">
+                        <label>Link Selector</label>
+                        <input type="text" id="linkSelector" value="a[href]" placeholder="a.pagination-link">
+                        <div class="checkbox-group" style="margin-top: 0.5rem;">
+                            <input type="checkbox" id="domainRestriction" checked>
+                            <label class="checkbox-label" for="domainRestriction">Restrict to same domain</label>
+                        </div>
+                    </div>
+                    
+                    <!-- Actions -->
+                    <div class="actions">
+                        <button type="button" class="btn btn-primary" id="previewBtn">
+                            👁️ Preview Code
+                        </button>
+                        <button type="button" class="btn btn-success" id="downloadBtn">
+                            📦 Download ZIP
+                        </button>
+                    </div>
+                </form>
+            </div>
+            
+            <!-- Preview Panel -->
+            <div class="panel">
+                <div class="panel-header">
+                    <h2 class="panel-title">
+                        <span>📄</span> Generated Code
+                    </h2>
+                    <button class="btn btn-secondary btn-sm" id="copyBtn">
+                        📋 Copy
+                    </button>
+                </div>
+                
+                <div class="file-tabs" id="fileTabs">
+                    <button class="file-tab active" data-file="main">main.js</button>
+                    <button class="file-tab" data-file="input_schema">input_schema.json</button>
+                    <button class="file-tab" data-file="package">package.json</button>
+                    <button class="file-tab" data-file="readme">README.md</button>
+                    <button class="file-tab" data-file="dockerfile">Dockerfile</button>
+                </div>
+                
+                <div class="code-preview">
+                    <pre><code id="codeOutput" class="language-javascript">// Click "Preview Code" to generate your scraper template</code></pre>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Status Bar -->
+    <div class="status-bar">
+        <div class="status-indicator">
+            <div class="status-dot"></div>
+            <span>Ready</span>
+        </div>
+        <div class="loading" id="loading">
+            <div class="spinner"></div>
+            <span>Generating...</span>
+        </div>
+    </div>
+    
+    <!-- Toast Notification -->
+    <div class="toast" id="toast">
+        <span id="toastMessage"></span>
+    </div>
+    
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+    <script>
+        // State
+        let generatedFiles = {};
+        let currentFile = 'main';
+        
+        // DOM Elements
+        const form = document.getElementById('generatorForm');
+        const previewBtn = document.getElementById('previewBtn');
+        const downloadBtn = document.getElementById('downloadBtn');
+        const copyBtn = document.getElementById('copyBtn');
+        const codeOutput = document.getElementById('codeOutput');
+        const loading = document.getElementById('loading');
+        const toast = document.getElementById('toast');
+        const toastMessage = document.getElementById('toastMessage');
+        const addSelectorBtn = document.getElementById('addSelector');
+        const selectorBuilder = document.getElementById('selectorBuilder');
+        const followLinksCheckbox = document.getElementById('followLinks');
+        const linkSelectorGroup = document.getElementById('linkSelectorGroup');
+        const fileTabs = document.getElementById('fileTabs');
+        
+        // Toggle link selector visibility
+        followLinksCheckbox.addEventListener('change', () => {
+            linkSelectorGroup.style.display = followLinksCheckbox.checked ? 'block' : 'none';
+        });
+        
+        // Add selector row
+        addSelectorBtn.addEventListener('click', () => {
+            const item = document.createElement('div');
+            item.className = 'selector-item';
+            item.innerHTML = `
+                <input type="text" placeholder="Field name" class="selector-name">
+                <input type="text" placeholder="CSS selector" class="selector-css">
+                <select class="selector-attr">
+                    <option value="textContent">Text Content</option>
+                    <option value="href">href</option>
+                    <option value="src">src</option>
+                    <option value="content">content</option>
+                    <option value="value">value</option>
+                </select>
+                <button type="button" class="btn btn-icon remove-selector" title="Remove">✕</button>
+            `;
+            selectorBuilder.appendChild(item);
+        });
+        
+        // Remove selector row
+        selectorBuilder.addEventListener('click', (e) => {
+            if (e.target.classList.contains('remove-selector')) {
+                const items = selectorBuilder.querySelectorAll('.selector-item');
+                if (items.length > 1) {
+                    e.target.closest('.selector-item').remove();
+                }
+            }
+        });
+        
+        // File tabs
+        fileTabs.addEventListener('click', (e) => {
+            if (e.target.classList.contains('file-tab')) {
+                document.querySelectorAll('.file-tab').forEach(t => t.classList.remove('active'));
+                e.target.classList.add('active');
+                currentFile = e.target.dataset.file;
+                updateCodeDisplay();
+            }
+        });
+        
+        // Get form data
+        function getFormData() {
+            const startUrls = document.getElementById('startUrls').value
+                .split('\n')
+                .map(url => url.trim())
+                .filter(url => url);
+            
+            const selectors = [];
+            document.querySelectorAll('.selector-item').forEach(item => {
+                const name = item.querySelector('.selector-name').value.trim();
+                const selector = item.querySelector('.selector-css').value.trim();
+                const attribute = item.querySelector('.selector-attr').value;
+                if (name && selector) {
+                    selectors.push({ name, selector, attribute, multiple: false });
+                }
+            });
+            
+            return {
+                startUrls,
+                pageFunctionType: document.getElementById('pageFunctionType').value,
+                language: document.getElementById('language').value,
+                extractSelectors: selectors,
+                concurrency: parseInt(document.getElementById('concurrency').value) || 10,
+                maxRequestsPerCrawl: parseInt(document.getElementById('maxRequestsPerCrawl').value) || 100,
+                useApifyProxy: document.getElementById('useApifyProxy').checked,
+                followLinks: document.getElementById('followLinks').checked,
+                linkSelector: document.getElementById('linkSelector').value,
+                domainRestriction: document.getElementById('domainRestriction').checked,
+            };
+        }
+        
+        // Update code display
+        function updateCodeDisplay() {
+            const fileMap = {
+                'main': 'src/main.js',
+                'input_schema': '.actor/input_schema.json',
+                'package': 'package.json',
+                'readme': 'README.md',
+                'dockerfile': '.actor/Dockerfile',
+            };
+            
+            // Update tab name based on language
+            const lang = document.getElementById('language').value;
+            const ext = lang === 'typescript' ? 'ts' : 'js';
+            document.querySelector('[data-file="main"]').textContent = `main.${ext}`;
+            
+            const fileName = currentFile === 'main' ? `src/main.${ext}` : fileMap[currentFile];
+            const content = generatedFiles[fileName] || '// No content generated yet';
+            
+            codeOutput.textContent = content;
+            codeOutput.className = getLanguageClass(currentFile);
+            hljs.highlightElement(codeOutput);
+        }
+        
+        function getLanguageClass(file) {
+            const map = {
+                'main': 'language-javascript',
+                'input_schema': 'language-json',
+                'package': 'language-json',
+                'readme': 'language-markdown',
+                'dockerfile': 'language-dockerfile',
+            };
+            return map[file] || 'language-plaintext';
+        }
+        
+        // Show toast
+        function showToast(message, type = 'success') {
+            toastMessage.textContent = message;
+            toast.className = `toast ${type} show`;
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 3000);
+        }
+        
+        // Preview code
+        previewBtn.addEventListener('click', async () => {
+            loading.classList.add('active');
+            
+            try {
+                const response = await fetch('/api/generate', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(getFormData()),
+                });
+                
+                const data = await response.json();
+                
+                if (data.success) {
+                    generatedFiles = data.files;
+                    updateCodeDisplay();
+                    showToast('Template generated successfully!');
+                } else {
+                    showToast(data.error || 'Generation failed', 'error');
+                }
+            } catch (error) {
+                showToast('Error: ' + error.message, 'error');
+            } finally {
+                loading.classList.remove('active');
+            }
+        });
+        
+        // Download ZIP
+        downloadBtn.addEventListener('click', async () => {
+            loading.classList.add('active');
+            
+            try {
+                const response = await fetch('/api/generate/zip', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(getFormData()),
+                });
+                
+                if (response.ok) {
+                    const blob = await response.blob();
+                    const url = window.URL.createObjectURL(blob);
+                    const a = document.createElement('a');
+                    a.href = url;
+                    a.download = 'actor-template.zip';
+                    document.body.appendChild(a);
+                    a.click();
+                    window.URL.revokeObjectURL(url);
+                    a.remove();
+                    showToast('ZIP downloaded successfully!');
+                } else {
+                    const data = await response.json();
+                    showToast(data.error || 'Download failed', 'error');
+                }
+            } catch (error) {
+                showToast('Error: ' + error.message, 'error');
+            } finally {
+                loading.classList.remove('active');
+            }
+        });
+        
+        // Copy code
+        copyBtn.addEventListener('click', () => {
+            const code = codeOutput.textContent;
+            navigator.clipboard.writeText(code).then(() => {
+                showToast('Code copied to clipboard!');
+            }).catch(() => {
+                showToast('Failed to copy', 'error');
+            });
+        });
+        
+        // Initialize highlight.js
+        hljs.highlightAll();
+    </script>
+</body>
+</html>

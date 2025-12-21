@@ -1,0 +1,25 @@
+{
+    "name": "scraper-template-generator-web",
+    "version": "1.0.0",
+    "type": "module",
+    "description": "Web interface for generating Apify web scraper templates",
+    "main": "src/server.js",
+    "scripts": {
+        "start": "node src/server.js",
+        "dev": "node src/server.js"
+    },
+    "keywords": [
+        "apify",
+        "scraper",
+        "template",
+        "generator",
+        "web"
+    ],
+    "author": "Manus AI",
+    "license": "ISC",
+    "dependencies": {
+        "archiver": "^6.0.1",
+        "express": "^4.18.2",
+        "cors": "^2.8.5"
+    }
+}
