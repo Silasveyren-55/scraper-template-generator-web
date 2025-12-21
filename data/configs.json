@@ -1,0 +1,25 @@
+[
+  {
+    "id": "config_1766315272941",
+    "name": "Hacker News Scraper",
+    "config": {
+      "urls": [
+        "https://news.ycombinator.com"
+      ],
+      "selectors": [
+        {
+          "name": "titles",
+          "selector": "span.titleline > a",
+          "attribute": "textContent",
+          "multiple": true
+        }
+      ],
+      "concurrency": 3,
+      "delay": 500,
+      "followPagination": false,
+      "paginationSelector": "a.morelink",
+      "maxPages": 5
+    },
+    "createdAt": "2025-12-21T11:07:52.941Z"
+  }
+]

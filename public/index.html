@@ -3,9 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Web Scraper Template Generator</title>
+    <title>Web Scraper Tool</title>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark.min.css">
     <style>
         :root {
             --primary: #6366f1;
@@ -22,18 +21,14 @@
             --success: #10b981;
         }
         
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
         
         body {
             font-family: 'Inter', sans-serif;
             background: var(--background);
             color: var(--text);
             min-height: 100vh;
-            line-height: 1.6;
+            line-height: 1.5;
         }
         
         .container {
@@ -44,301 +39,169 @@
         
         header {
             text-align: center;
-            margin-bottom: 2rem;
-            padding-bottom: 1.5rem;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
             border-bottom: 1px solid var(--border);
         }
         
         h1 {
-            font-size: 2rem;
+            font-size: 1.75rem;
             font-weight: 700;
             background: linear-gradient(135deg, var(--primary), var(--secondary));
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
             background-clip: text;
-            margin-bottom: 0.5rem;
         }
         
-        .subtitle {
-            color: var(--text-muted);
-            font-size: 1rem;
-        }
+        .subtitle { color: var(--text-muted); font-size: 0.9rem; }
         
-        /* Tab Navigation */
-        .tab-nav {
-            display: flex;
-            gap: 0.5rem;
-            margin-bottom: 1.5rem;
-            background: var(--surface);
-            padding: 0.5rem;
-            border-radius: 12px;
-            width: fit-content;
-        }
-        
-        .tab-btn {
-            padding: 0.75rem 1.5rem;
-            border: none;
-            background: transparent;
-            color: var(--text-muted);
-            font-family: inherit;
-            font-size: 0.95rem;
-            font-weight: 500;
-            cursor: pointer;
-            border-radius: 8px;
-            transition: all 0.2s;
-            display: flex;
-            align-items: center;
-            gap: 0.5rem;
-        }
-        
-        .tab-btn:hover {
-            color: var(--text);
-            background: var(--surface-light);
-        }
-        
-        .tab-btn.active {
-            background: var(--primary);
-            color: white;
-        }
-        
-        .tab-content {
-            display: none;
-        }
-        
-        .tab-content.active {
-            display: block;
-        }
-        
-        .main-content {
+        .main-grid {
             display: grid;
-            grid-template-columns: 400px 1fr;
+            grid-template-columns: 380px 1fr;
             gap: 1.5rem;
         }
         
         @media (max-width: 1024px) {
-            .main-content {
-                grid-template-columns: 1fr;
-            }
+            .main-grid { grid-template-columns: 1fr; }
         }
         
         .panel {
             background: var(--surface);
             border-radius: 12px;
-            padding: 1.5rem;
             border: 1px solid var(--border);
+            overflow: hidden;
         }
         
         .panel-header {
             display: flex;
             align-items: center;
             justify-content: space-between;
-            margin-bottom: 1.5rem;
-            padding-bottom: 1rem;
+            padding: 1rem 1.25rem;
             border-bottom: 1px solid var(--border);
+            background: rgba(0,0,0,0.2);
         }
         
         .panel-title {
-            font-size: 1.1rem;
+            font-size: 1rem;
             font-weight: 600;
             display: flex;
             align-items: center;
             gap: 0.5rem;
         }
         
-        .form-group {
-            margin-bottom: 1rem;
-        }
+        .panel-body { padding: 1.25rem; }
+        
+        .form-group { margin-bottom: 1rem; }
         
         label {
             display: block;
             font-weight: 500;
-            margin-bottom: 0.4rem;
-            color: var(--text);
-            font-size: 0.9rem;
+            margin-bottom: 0.35rem;
+            font-size: 0.85rem;
         }
         
         .label-hint {
             font-weight: 400;
             color: var(--text-muted);
-            font-size: 0.8rem;
+            font-size: 0.75rem;
         }
         
-        input[type="text"],
-        input[type="number"],
-        input[type="url"],
-        select,
-        textarea {
+        input, select, textarea {
             width: 100%;
-            padding: 0.6rem 0.8rem;
+            padding: 0.6rem 0.75rem;
             background: var(--surface-light);
             border: 1px solid var(--border);
-            border-radius: 8px;
+            border-radius: 6px;
             color: var(--text);
             font-family: inherit;
-            font-size: 0.9rem;
-            transition: border-color 0.2s, box-shadow 0.2s;
+            font-size: 0.85rem;
         }
         
-        input:focus,
-        select:focus,
-        textarea:focus {
+        input:focus, select:focus, textarea:focus {
             outline: none;
             border-color: var(--primary);
-            box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.2);
+            box-shadow: 0 0 0 2px rgba(99, 102, 241, 0.2);
         }
         
         textarea {
             font-family: 'JetBrains Mono', monospace;
             font-size: 0.8rem;
             resize: vertical;
-            min-height: 80px;
+            min-height: 70px;
         }
         
-        .checkbox-group {
+        .checkbox-row {
             display: flex;
             align-items: center;
             gap: 0.5rem;
+            margin-bottom: 0.75rem;
         }
         
         input[type="checkbox"] {
-            width: 18px;
-            height: 18px;
+            width: 16px;
+            height: 16px;
             accent-color: var(--primary);
-            cursor: pointer;
         }
         
-        .checkbox-label {
-            cursor: pointer;
-            user-select: none;
-            font-size: 0.9rem;
-        }
+        .checkbox-label { font-size: 0.85rem; cursor: pointer; }
         
         .btn {
-            padding: 0.7rem 1.25rem;
+            padding: 0.6rem 1rem;
             border: none;
-            border-radius: 8px;
+            border-radius: 6px;
             font-family: inherit;
-            font-size: 0.9rem;
+            font-size: 0.85rem;
             font-weight: 500;
             cursor: pointer;
             transition: all 0.2s;
             display: inline-flex;
             align-items: center;
-            gap: 0.5rem;
+            gap: 0.4rem;
         }
         
-        .btn-primary {
-            background: var(--primary);
-            color: white;
-        }
+        .btn-primary { background: var(--primary); color: white; }
+        .btn-primary:hover { background: var(--primary-dark); }
+        .btn-success { background: var(--secondary); color: white; }
+        .btn-success:hover { background: #059669; }
+        .btn-danger { background: var(--error); color: white; }
+        .btn-secondary { background: var(--surface-light); color: var(--text); border: 1px solid var(--border); }
+        .btn-secondary:hover { background: var(--border); }
+        .btn-sm { padding: 0.4rem 0.6rem; font-size: 0.8rem; }
+        .btn:disabled { opacity: 0.5; cursor: not-allowed; }
         
-        .btn-primary:hover {
-            background: var(--primary-dark);
-            transform: translateY(-1px);
-        }
-        
-        .btn-secondary {
-            background: var(--surface-light);
-            color: var(--text);
-            border: 1px solid var(--border);
-        }
-        
-        .btn-secondary:hover {
-            background: var(--border);
-        }
-        
-        .btn-success {
-            background: var(--secondary);
-            color: white;
-        }
-        
-        .btn-success:hover {
-            background: #059669;
-        }
-        
-        .btn-danger {
-            background: var(--error);
-            color: white;
-        }
-        
-        .btn-danger:hover {
-            background: #dc2626;
-        }
-        
-        .btn-lg {
-            padding: 1rem 2rem;
-            font-size: 1rem;
-        }
-        
-        .btn-sm {
-            padding: 0.4rem 0.6rem;
-            font-size: 0.8rem;
-        }
-        
-        .btn-icon {
-            padding: 0.4rem;
-            background: transparent;
-            color: var(--text-muted);
-        }
-        
-        .btn-icon:hover {
-            color: var(--text);
-            background: var(--surface-light);
-        }
-        
-        .btn:disabled {
-            opacity: 0.5;
-            cursor: not-allowed;
-        }
-        
-        .actions {
+        .btn-group {
             display: flex;
-            gap: 0.75rem;
-            margin-top: 1.25rem;
-            padding-top: 1.25rem;
-            border-top: 1px solid var(--border);
+            gap: 0.5rem;
             flex-wrap: wrap;
-        }
-        
-        .code-preview {
-            background: #0d1117;
-            border-radius: 8px;
-            overflow: hidden;
-            max-height: 500px;
-            overflow-y: auto;
-        }
-        
-        .code-preview pre {
-            margin: 0;
-            padding: 1rem;
-        }
-        
-        .code-preview code {
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 0.8rem;
-            line-height: 1.5;
         }
         
         .selector-builder {
             background: var(--surface-light);
-            border-radius: 8px;
+            border-radius: 6px;
             padding: 0.75rem;
-            margin-top: 0.4rem;
         }
         
         .selector-item {
             display: grid;
-            grid-template-columns: 1fr 1.5fr 1fr auto;
+            grid-template-columns: 1fr 1.5fr 80px 30px;
             gap: 0.4rem;
             margin-bottom: 0.5rem;
-            align-items: start;
         }
         
-        .selector-item input,
-        .selector-item select {
-            padding: 0.4rem 0.6rem;
+        .selector-item input, .selector-item select {
+            padding: 0.4rem 0.5rem;
             font-size: 0.8rem;
         }
+        
+        .btn-icon {
+            padding: 0.3rem;
+            background: transparent;
+            color: var(--text-muted);
+            border: none;
+            cursor: pointer;
+        }
+        
+        .btn-icon:hover { color: var(--error); }
         
         .row {
             display: grid;
@@ -346,124 +209,78 @@
             gap: 0.75rem;
         }
         
-        @media (max-width: 600px) {
-            .row {
-                grid-template-columns: 1fr;
-            }
-            .selector-item {
-                grid-template-columns: 1fr;
-            }
-        }
-        
-        .file-tabs {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 0.25rem;
-            margin-bottom: 0;
-            background: #161b22;
-            padding: 0.5rem 0.5rem 0;
-            border-radius: 8px 8px 0 0;
-        }
-        
-        .file-tab {
-            padding: 0.4rem 0.8rem;
-            background: transparent;
-            border: none;
-            color: var(--text-muted);
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 0.75rem;
-            cursor: pointer;
-            border-radius: 6px 6px 0 0;
-            transition: all 0.2s;
-        }
-        
-        .file-tab:hover {
-            color: var(--text);
-            background: rgba(255, 255, 255, 0.05);
-        }
-        
-        .file-tab.active {
-            background: #0d1117;
-            color: var(--text);
-        }
-        
         /* Results Panel */
-        .results-panel {
-            background: var(--surface);
-            border-radius: 12px;
-            border: 1px solid var(--border);
-            overflow: hidden;
-        }
-        
         .results-header {
             display: flex;
             align-items: center;
             justify-content: space-between;
-            padding: 1rem 1.5rem;
-            border-bottom: 1px solid var(--border);
-            background: var(--surface-light);
+            flex-wrap: wrap;
+            gap: 0.75rem;
         }
         
-        .results-title {
-            font-weight: 600;
-            display: flex;
+        .status-badge {
+            display: inline-flex;
             align-items: center;
-            gap: 0.5rem;
+            gap: 0.3rem;
+            padding: 0.25rem 0.6rem;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 500;
         }
         
-        .results-stats {
+        .status-ready { background: rgba(148, 163, 184, 0.2); color: var(--text-muted); }
+        .status-running { background: rgba(99, 102, 241, 0.2); color: var(--primary); }
+        .status-completed { background: rgba(16, 185, 129, 0.2); color: var(--success); }
+        .status-stopped { background: rgba(245, 158, 11, 0.2); color: var(--warning); }
+        
+        .stats {
             display: flex;
-            gap: 1.5rem;
-            font-size: 0.85rem;
+            gap: 1rem;
+            font-size: 0.8rem;
         }
         
-        .stat {
-            display: flex;
-            align-items: center;
-            gap: 0.4rem;
-        }
-        
-        .stat-value {
-            font-weight: 600;
-        }
-        
+        .stat { display: flex; align-items: center; gap: 0.3rem; }
         .stat-success { color: var(--success); }
         .stat-error { color: var(--error); }
-        .stat-pending { color: var(--warning); }
+        
+        .progress-bar {
+            height: 6px;
+            background: var(--surface-light);
+            border-radius: 3px;
+            margin: 1rem 0;
+            overflow: hidden;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            transition: width 0.3s;
+        }
         
         .results-body {
-            max-height: 600px;
+            max-height: 500px;
             overflow-y: auto;
         }
         
         .result-item {
-            padding: 1rem 1.5rem;
+            padding: 1rem;
             border-bottom: 1px solid var(--border);
-            transition: background 0.2s;
         }
         
-        .result-item:hover {
-            background: var(--surface-light);
-        }
-        
-        .result-item:last-child {
-            border-bottom: none;
-        }
+        .result-item:last-child { border-bottom: none; }
         
         .result-url {
             font-family: 'JetBrains Mono', monospace;
-            font-size: 0.85rem;
+            font-size: 0.8rem;
             color: var(--primary);
-            margin-bottom: 0.5rem;
+            margin-bottom: 0.4rem;
             word-break: break-all;
         }
         
         .result-meta {
-            display: flex;
-            gap: 1rem;
-            font-size: 0.8rem;
+            font-size: 0.75rem;
             color: var(--text-muted);
-            margin-bottom: 0.75rem;
+            margin-bottom: 0.5rem;
         }
         
         .result-data {
@@ -471,15 +288,12 @@
             border-radius: 6px;
             padding: 0.75rem;
             font-family: 'JetBrains Mono', monospace;
-            font-size: 0.8rem;
-            overflow-x: auto;
+            font-size: 0.75rem;
+            max-height: 200px;
+            overflow: auto;
         }
         
-        .result-data pre {
-            margin: 0;
-            white-space: pre-wrap;
-            word-break: break-word;
-        }
+        .result-data pre { margin: 0; white-space: pre-wrap; word-break: break-word; }
         
         .empty-state {
             text-align: center;
@@ -487,528 +301,407 @@
             color: var(--text-muted);
         }
         
-        .empty-state-icon {
-            font-size: 3rem;
-            margin-bottom: 1rem;
-        }
+        .empty-icon { font-size: 2.5rem; margin-bottom: 0.75rem; }
         
-        /* Progress Bar */
-        .progress-container {
-            margin: 1rem 1.5rem;
-        }
-        
-        .progress-bar {
-            height: 8px;
+        /* Export Panel */
+        .export-panel {
             background: var(--surface-light);
-            border-radius: 4px;
-            overflow: hidden;
+            border-radius: 8px;
+            padding: 1rem;
+            margin-top: 1rem;
         }
         
-        .progress-fill {
-            height: 100%;
-            background: linear-gradient(90deg, var(--primary), var(--secondary));
-            border-radius: 4px;
-            transition: width 0.3s ease;
+        .export-title {
+            font-weight: 600;
+            margin-bottom: 0.75rem;
+            font-size: 0.9rem;
         }
         
-        .progress-text {
-            font-size: 0.8rem;
-            color: var(--text-muted);
-            margin-top: 0.5rem;
-            text-align: center;
-        }
-        
-        /* Status Badge */
-        .status-badge {
-            display: inline-flex;
+        /* Configs Panel */
+        .config-item {
+            display: flex;
             align-items: center;
-            gap: 0.4rem;
-            padding: 0.3rem 0.6rem;
-            border-radius: 20px;
-            font-size: 0.75rem;
-            font-weight: 500;
+            justify-content: space-between;
+            padding: 0.75rem;
+            background: var(--surface-light);
+            border-radius: 6px;
+            margin-bottom: 0.5rem;
         }
         
-        .status-running {
-            background: rgba(99, 102, 241, 0.2);
-            color: var(--primary);
-        }
-        
-        .status-completed {
-            background: rgba(16, 185, 129, 0.2);
-            color: var(--success);
-        }
-        
-        .status-stopped {
-            background: rgba(245, 158, 11, 0.2);
-            color: var(--warning);
-        }
-        
-        .status-error {
-            background: rgba(239, 68, 68, 0.2);
-            color: var(--error);
-        }
-        
-        .pulse {
-            animation: pulse 2s infinite;
-        }
-        
-        @keyframes pulse {
-            0%, 100% { opacity: 1; }
-            50% { opacity: 0.5; }
-        }
+        .config-name { font-weight: 500; font-size: 0.85rem; }
+        .config-date { font-size: 0.75rem; color: var(--text-muted); }
         
         /* Toast */
         .toast {
             position: fixed;
-            bottom: 2rem;
-            right: 2rem;
+            bottom: 1.5rem;
+            right: 1.5rem;
             background: var(--surface);
             border: 1px solid var(--border);
             border-radius: 8px;
-            padding: 1rem 1.5rem;
+            padding: 0.75rem 1rem;
             display: flex;
             align-items: center;
-            gap: 0.75rem;
+            gap: 0.5rem;
             box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
             transform: translateY(100px);
             opacity: 0;
             transition: all 0.3s;
             z-index: 1000;
+            font-size: 0.85rem;
         }
         
-        .toast.show {
-            transform: translateY(0);
-            opacity: 1;
-        }
-        
-        .toast.success { border-color: var(--secondary); }
+        .toast.show { transform: translateY(0); opacity: 1; }
+        .toast.success { border-color: var(--success); }
         .toast.error { border-color: var(--error); }
         
-        /* Spinner */
         .spinner {
-            width: 16px;
-            height: 16px;
+            width: 14px;
+            height: 14px;
             border: 2px solid var(--border);
             border-top-color: var(--primary);
             border-radius: 50%;
             animation: spin 0.8s linear infinite;
         }
         
-        @keyframes spin {
-            to { transform: rotate(360deg); }
+        @keyframes spin { to { transform: rotate(360deg); } }
+        
+        .section-divider {
+            border-top: 1px solid var(--border);
+            margin: 1rem 0;
+            padding-top: 1rem;
         }
         
-        .loading-overlay {
-            display: none;
-            position: absolute;
-            inset: 0;
-            background: rgba(15, 23, 42, 0.8);
-            align-items: center;
-            justify-content: center;
-            border-radius: 12px;
+        .section-title {
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--text-muted);
+            margin-bottom: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
         }
         
-        .loading-overlay.active {
+        .hidden { display: none !important; }
+        
+        .tabs {
             display: flex;
+            gap: 0.25rem;
+            margin-bottom: 1rem;
         }
+        
+        .tab {
+            padding: 0.5rem 1rem;
+            background: transparent;
+            border: none;
+            color: var(--text-muted);
+            font-family: inherit;
+            font-size: 0.85rem;
+            cursor: pointer;
+            border-radius: 6px;
+            transition: all 0.2s;
+        }
+        
+        .tab:hover { color: var(--text); background: var(--surface-light); }
+        .tab.active { background: var(--primary); color: white; }
     </style>
 </head>
 <body>
     <div class="container">
         <header>
-            <h1>🕷️ Web Scraper Template Generator</h1>
-            <p class="subtitle">Generate templates or run scrapers in real-time</p>
+            <h1>🕷️ Web Scraper Tool</h1>
+            <p class="subtitle">Scrape websites, export data, save configurations</p>
         </header>
         
-        <!-- Tab Navigation -->
-        <div class="tab-nav">
-            <button class="tab-btn active" data-tab="scraper">
-                🚀 Live Scraper
-            </button>
-            <button class="tab-btn" data-tab="generator">
-                📝 Template Generator
-            </button>
-        </div>
-        
-        <!-- Live Scraper Tab -->
-        <div class="tab-content active" id="scraper-tab">
-            <div class="main-content">
-                <!-- Configuration Panel -->
-                <div class="panel">
-                    <div class="panel-header">
-                        <h2 class="panel-title">⚙️ Scraper Configuration</h2>
+        <div class="main-grid">
+            <!-- Left Panel - Configuration -->
+            <div class="panel">
+                <div class="panel-header">
+                    <h2 class="panel-title">⚙️ Configuration</h2>
+                    <div class="btn-group">
+                        <button class="btn btn-sm btn-secondary" id="saveConfigBtn" title="Save Config">💾</button>
+                        <button class="btn btn-sm btn-secondary" id="loadConfigBtn" title="Load Config">📂</button>
                     </div>
-                    
-                    <form id="scraperForm">
-                        <div class="form-group">
-                            <label>Target URLs <span class="label-hint">(one per line)</span></label>
-                            <textarea id="scrapeUrls" placeholder="https://example.com&#10;https://example.com/page2">https://news.ycombinator.com</textarea>
-                        </div>
-                        
-                        <div class="form-group">
-                            <label>Data Extraction Selectors</label>
-                            <div class="selector-builder" id="scrapeSelectorBuilder">
-                                <div class="selector-item">
-                                    <input type="text" placeholder="Field name" class="selector-name" value="titles">
-                                    <input type="text" placeholder="CSS selector" class="selector-css" value="span.titleline > a">
-                                    <select class="selector-attr">
-                                        <option value="textContent" selected>Text</option>
-                                        <option value="href">href</option>
-                                        <option value="src">src</option>
-                                    </select>
-                                    <button type="button" class="btn btn-icon remove-selector" title="Remove">✕</button>
-                                </div>
-                                <div class="selector-item">
-                                    <input type="text" placeholder="Field name" class="selector-name" value="links">
-                                    <input type="text" placeholder="CSS selector" class="selector-css" value="span.titleline > a">
-                                    <select class="selector-attr">
-                                        <option value="textContent">Text</option>
-                                        <option value="href" selected>href</option>
-                                        <option value="src">src</option>
-                                    </select>
-                                    <button type="button" class="btn btn-icon remove-selector" title="Remove">✕</button>
-                                </div>
-                            </div>
-                            <button type="button" class="btn btn-secondary btn-sm" id="addScrapeSelector" style="margin-top: 0.5rem;">
-                                + Add Selector
-                            </button>
-                        </div>
-                        
-                        <div class="row">
-                            <div class="form-group">
-                                <label>Concurrency</label>
-                                <input type="number" id="scrapeConcurrency" value="3" min="1" max="10">
-                            </div>
-                            <div class="form-group">
-                                <label>Max Requests</label>
-                                <input type="number" id="scrapeMaxRequests" value="10" min="1" max="100">
-                            </div>
-                        </div>
-                        
-                        <div class="actions">
-                            <button type="button" class="btn btn-success btn-lg" id="startScrapeBtn">
-                                ▶️ Start Scraping
-                            </button>
-                            <button type="button" class="btn btn-danger" id="stopScrapeBtn" disabled>
-                                ⏹️ Stop
-                            </button>
-                        </div>
-                    </form>
                 </div>
                 
-                <!-- Results Panel -->
-                <div class="results-panel">
-                    <div class="results-header">
-                        <div class="results-title">
-                            📊 Scraping Results
-                            <span class="status-badge status-idle" id="scrapeStatus">Ready</span>
+                <div class="panel-body">
+                    <!-- URLs -->
+                    <div class="form-group">
+                        <label>Target URLs <span class="label-hint">(one per line)</span></label>
+                        <textarea id="urls" placeholder="https://example.com&#10;https://example.com/page2">https://news.ycombinator.com</textarea>
+                    </div>
+                    
+                    <!-- Selectors -->
+                    <div class="form-group">
+                        <label>Data Selectors</label>
+                        <div class="selector-builder" id="selectorBuilder">
+                            <div class="selector-item">
+                                <input type="text" placeholder="Name" class="sel-name" value="titles">
+                                <input type="text" placeholder="CSS Selector" class="sel-css" value="span.titleline > a">
+                                <select class="sel-attr">
+                                    <option value="text">Text</option>
+                                    <option value="href">href</option>
+                                    <option value="src">src</option>
+                                </select>
+                                <button class="btn-icon remove-sel">✕</button>
+                            </div>
                         </div>
-                        <div class="results-stats">
-                            <div class="stat">
-                                <span>✓</span>
-                                <span class="stat-value stat-success" id="statSuccess">0</span>
-                            </div>
-                            <div class="stat">
-                                <span>✗</span>
-                                <span class="stat-value stat-error" id="statFailed">0</span>
-                            </div>
-                            <div class="stat">
-                                <span>⏱</span>
-                                <span class="stat-value" id="statTime">0s</span>
-                            </div>
+                        <button class="btn btn-sm btn-secondary" id="addSelectorBtn" style="margin-top: 0.5rem;">+ Add</button>
+                    </div>
+                    
+                    <!-- Options -->
+                    <div class="row">
+                        <div class="form-group">
+                            <label>Concurrency</label>
+                            <input type="number" id="concurrency" value="3" min="1" max="10">
+                        </div>
+                        <div class="form-group">
+                            <label>Delay (ms)</label>
+                            <input type="number" id="delay" value="500" min="0" max="5000">
                         </div>
                     </div>
                     
-                    <div class="progress-container" id="progressContainer" style="display: none;">
-                        <div class="progress-bar">
-                            <div class="progress-fill" id="progressFill" style="width: 0%"></div>
+                    <!-- Pagination -->
+                    <div class="section-divider">
+                        <div class="section-title">Pagination</div>
+                    </div>
+                    
+                    <div class="checkbox-row">
+                        <input type="checkbox" id="followPagination">
+                        <label class="checkbox-label" for="followPagination">Follow pagination links</label>
+                    </div>
+                    
+                    <div id="paginationOptions" class="hidden">
+                        <div class="form-group">
+                            <label>Next Page Selector</label>
+                            <input type="text" id="paginationSelector" placeholder="a.next, .pagination a:last-child" value="a.morelink">
                         </div>
-                        <div class="progress-text" id="progressText">0 / 0 URLs processed</div>
+                        <div class="form-group">
+                            <label>Max Pages</label>
+                            <input type="number" id="maxPages" value="5" min="1" max="100">
+                        </div>
+                    </div>
+                    
+                    <!-- Actions -->
+                    <div class="section-divider">
+                        <div class="btn-group">
+                            <button class="btn btn-success" id="startBtn">▶️ Start Scraping</button>
+                            <button class="btn btn-danger" id="stopBtn" disabled>⏹️ Stop</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Right Panel - Results -->
+            <div class="panel">
+                <div class="panel-header">
+                    <div class="results-header">
+                        <h2 class="panel-title">
+                            📊 Results
+                            <span class="status-badge status-ready" id="statusBadge">Ready</span>
+                        </h2>
+                        <div class="stats">
+                            <div class="stat"><span>✓</span><span class="stat-success" id="successCount">0</span></div>
+                            <div class="stat"><span>✗</span><span class="stat-error" id="errorCount">0</span></div>
+                            <div class="stat"><span>⏱</span><span id="timeElapsed">0s</span></div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="panel-body">
+                    <div class="progress-bar" id="progressBar" style="display: none;">
+                        <div class="progress-fill" id="progressFill" style="width: 0%"></div>
                     </div>
                     
                     <div class="results-body" id="resultsBody">
                         <div class="empty-state">
-                            <div class="empty-state-icon">🕷️</div>
-                            <p>Configure your scraper and click "Start Scraping" to begin</p>
+                            <div class="empty-icon">🕷️</div>
+                            <p>Configure and click "Start Scraping" to begin</p>
                         </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-        
-        <!-- Template Generator Tab -->
-        <div class="tab-content" id="generator-tab">
-            <div class="main-content">
-                <!-- Configuration Panel -->
-                <div class="panel">
-                    <div class="panel-header">
-                        <h2 class="panel-title">⚙️ Template Configuration</h2>
                     </div>
                     
-                    <form id="generatorForm">
-                        <div class="form-group">
-                            <label>Start URLs <span class="label-hint">(one per line)</span></label>
-                            <textarea id="startUrls" placeholder="https://example.com">https://example.com</textarea>
+                    <!-- Export Panel -->
+                    <div class="export-panel" id="exportPanel" style="display: none;">
+                        <div class="export-title">📦 Export Data</div>
+                        <div class="btn-group">
+                            <button class="btn btn-primary btn-sm" id="exportJsonBtn">Download JSON</button>
+                            <button class="btn btn-primary btn-sm" id="exportCsvBtn">Download CSV</button>
+                            <button class="btn btn-secondary btn-sm" id="copyDataBtn">Copy to Clipboard</button>
                         </div>
-                        
-                        <div class="row">
-                            <div class="form-group">
-                                <label>Crawler Type</label>
-                                <select id="pageFunctionType">
-                                    <option value="cheerio">CheerioCrawler</option>
-                                    <option value="playwright">PlaywrightCrawler</option>
-                                    <option value="puppeteer">PuppeteerCrawler</option>
-                                </select>
-                            </div>
-                            <div class="form-group">
-                                <label>Language</label>
-                                <select id="language">
-                                    <option value="javascript">JavaScript</option>
-                                    <option value="typescript">TypeScript</option>
-                                </select>
-                            </div>
-                        </div>
-                        
-                        <div class="form-group">
-                            <label>Data Extraction Selectors</label>
-                            <div class="selector-builder" id="selectorBuilder">
-                                <div class="selector-item">
-                                    <input type="text" placeholder="Field name" class="selector-name" value="title">
-                                    <input type="text" placeholder="CSS selector" class="selector-css" value="h1">
-                                    <select class="selector-attr">
-                                        <option value="textContent">Text</option>
-                                        <option value="href">href</option>
-                                        <option value="src">src</option>
-                                    </select>
-                                    <button type="button" class="btn btn-icon remove-selector" title="Remove">✕</button>
-                                </div>
-                            </div>
-                            <button type="button" class="btn btn-secondary btn-sm" id="addSelector" style="margin-top: 0.5rem;">
-                                + Add Selector
-                            </button>
-                        </div>
-                        
-                        <div class="row">
-                            <div class="form-group">
-                                <label>Max Concurrency</label>
-                                <input type="number" id="concurrency" value="10" min="1" max="100">
-                            </div>
-                            <div class="form-group">
-                                <label>Max Requests</label>
-                                <input type="number" id="maxRequestsPerCrawl" value="100" min="0">
-                            </div>
-                        </div>
-                        
-                        <div class="form-group">
-                            <div class="checkbox-group">
-                                <input type="checkbox" id="useApifyProxy" checked>
-                                <label class="checkbox-label" for="useApifyProxy">Use Apify Proxy</label>
-                            </div>
-                        </div>
-                        
-                        <div class="form-group">
-                            <div class="checkbox-group">
-                                <input type="checkbox" id="followLinks">
-                                <label class="checkbox-label" for="followLinks">Follow Links</label>
-                            </div>
-                        </div>
-                        
-                        <div class="actions">
-                            <button type="button" class="btn btn-primary" id="previewBtn">
-                                👁️ Preview
-                            </button>
-                            <button type="button" class="btn btn-success" id="downloadBtn">
-                                📦 Download ZIP
-                            </button>
-                        </div>
-                    </form>
-                </div>
-                
-                <!-- Preview Panel -->
-                <div class="panel">
-                    <div class="panel-header">
-                        <h2 class="panel-title">📄 Generated Code</h2>
-                        <button class="btn btn-secondary btn-sm" id="copyBtn">📋 Copy</button>
-                    </div>
-                    
-                    <div class="file-tabs" id="fileTabs">
-                        <button class="file-tab active" data-file="main">main.js</button>
-                        <button class="file-tab" data-file="input_schema">input_schema.json</button>
-                        <button class="file-tab" data-file="package">package.json</button>
-                        <button class="file-tab" data-file="readme">README.md</button>
-                        <button class="file-tab" data-file="dockerfile">Dockerfile</button>
-                    </div>
-                    
-                    <div class="code-preview">
-                        <pre><code id="codeOutput" class="language-javascript">// Click "Preview" to generate your scraper template</code></pre>
                     </div>
                 </div>
             </div>
         </div>
     </div>
     
-    <!-- Toast Notification -->
-    <div class="toast" id="toast">
-        <span id="toastMessage"></span>
+    <!-- Save Config Modal -->
+    <div id="saveModal" class="hidden" style="position:fixed;inset:0;background:rgba(0,0,0,0.7);display:flex;align-items:center;justify-content:center;z-index:1000;">
+        <div class="panel" style="width:400px;">
+            <div class="panel-header">
+                <h2 class="panel-title">💾 Save Configuration</h2>
+                <button class="btn-icon" id="closeSaveModal">✕</button>
+            </div>
+            <div class="panel-body">
+                <div class="form-group">
+                    <label>Configuration Name</label>
+                    <input type="text" id="configName" placeholder="My Scraper Config">
+                </div>
+                <div class="btn-group">
+                    <button class="btn btn-success" id="confirmSaveBtn">Save</button>
+                    <button class="btn btn-secondary" id="cancelSaveBtn">Cancel</button>
+                </div>
+            </div>
+        </div>
     </div>
     
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+    <!-- Load Config Modal -->
+    <div id="loadModal" class="hidden" style="position:fixed;inset:0;background:rgba(0,0,0,0.7);display:flex;align-items:center;justify-content:center;z-index:1000;">
+        <div class="panel" style="width:500px;max-height:80vh;overflow:auto;">
+            <div class="panel-header">
+                <h2 class="panel-title">📂 Load Configuration</h2>
+                <button class="btn-icon" id="closeLoadModal">✕</button>
+            </div>
+            <div class="panel-body" id="configList">
+                <div class="empty-state">
+                    <p>No saved configurations</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Toast -->
+    <div class="toast" id="toast"><span id="toastMsg"></span></div>
+    
     <script>
-        // ============================================
-        // STATE
-        // ============================================
-        let generatedFiles = {};
-        let currentFile = 'main';
+        // State
         let currentJobId = null;
         let pollInterval = null;
         let startTime = null;
+        let scrapedData = [];
         
-        // ============================================
-        // DOM ELEMENTS
-        // ============================================
-        const tabBtns = document.querySelectorAll('.tab-btn');
-        const tabContents = document.querySelectorAll('.tab-content');
-        
-        // Scraper elements
-        const startScrapeBtn = document.getElementById('startScrapeBtn');
-        const stopScrapeBtn = document.getElementById('stopScrapeBtn');
-        const scrapeStatus = document.getElementById('scrapeStatus');
+        // DOM Elements
+        const startBtn = document.getElementById('startBtn');
+        const stopBtn = document.getElementById('stopBtn');
+        const statusBadge = document.getElementById('statusBadge');
         const resultsBody = document.getElementById('resultsBody');
-        const progressContainer = document.getElementById('progressContainer');
+        const progressBar = document.getElementById('progressBar');
         const progressFill = document.getElementById('progressFill');
-        const progressText = document.getElementById('progressText');
-        const statSuccess = document.getElementById('statSuccess');
-        const statFailed = document.getElementById('statFailed');
-        const statTime = document.getElementById('statTime');
-        const scrapeSelectorBuilder = document.getElementById('scrapeSelectorBuilder');
-        const addScrapeSelectorBtn = document.getElementById('addScrapeSelector');
-        
-        // Generator elements
-        const previewBtn = document.getElementById('previewBtn');
-        const downloadBtn = document.getElementById('downloadBtn');
-        const copyBtn = document.getElementById('copyBtn');
-        const codeOutput = document.getElementById('codeOutput');
+        const exportPanel = document.getElementById('exportPanel');
+        const successCount = document.getElementById('successCount');
+        const errorCount = document.getElementById('errorCount');
+        const timeElapsed = document.getElementById('timeElapsed');
         const selectorBuilder = document.getElementById('selectorBuilder');
-        const addSelectorBtn = document.getElementById('addSelector');
-        const fileTabs = document.getElementById('fileTabs');
-        const toast = document.getElementById('toast');
-        const toastMessage = document.getElementById('toastMessage');
+        const followPagination = document.getElementById('followPagination');
+        const paginationOptions = document.getElementById('paginationOptions');
         
-        // ============================================
-        // TAB NAVIGATION
-        // ============================================
-        tabBtns.forEach(btn => {
-            btn.addEventListener('click', () => {
-                const tab = btn.dataset.tab;
-                
-                tabBtns.forEach(b => b.classList.remove('active'));
-                btn.classList.add('active');
-                
-                tabContents.forEach(content => {
-                    content.classList.remove('active');
-                    if (content.id === `${tab}-tab`) {
-                        content.classList.add('active');
-                    }
-                });
-            });
+        // Toggle pagination options
+        followPagination.addEventListener('change', () => {
+            paginationOptions.classList.toggle('hidden', !followPagination.checked);
         });
         
-        // ============================================
-        // SCRAPER FUNCTIONALITY
-        // ============================================
-        
-        // Add selector row for scraper
-        addScrapeSelectorBtn.addEventListener('click', () => {
-            addSelectorRow(scrapeSelectorBuilder);
+        // Add selector
+        document.getElementById('addSelectorBtn').addEventListener('click', () => {
+            const item = document.createElement('div');
+            item.className = 'selector-item';
+            item.innerHTML = `
+                <input type="text" placeholder="Name" class="sel-name">
+                <input type="text" placeholder="CSS Selector" class="sel-css">
+                <select class="sel-attr">
+                    <option value="text">Text</option>
+                    <option value="href">href</option>
+                    <option value="src">src</option>
+                </select>
+                <button class="btn-icon remove-sel">✕</button>
+            `;
+            selectorBuilder.appendChild(item);
         });
         
-        // Remove selector row
-        scrapeSelectorBuilder.addEventListener('click', (e) => {
-            if (e.target.classList.contains('remove-selector')) {
-                const items = scrapeSelectorBuilder.querySelectorAll('.selector-item');
-                if (items.length > 1) {
-                    e.target.closest('.selector-item').remove();
-                }
+        // Remove selector
+        selectorBuilder.addEventListener('click', (e) => {
+            if (e.target.classList.contains('remove-sel')) {
+                const items = selectorBuilder.querySelectorAll('.selector-item');
+                if (items.length > 1) e.target.closest('.selector-item').remove();
             }
         });
         
-        // Get scraper form data
-        function getScrapeFormData() {
-            const urls = document.getElementById('scrapeUrls').value
-                .split('\n')
-                .map(url => url.trim())
-                .filter(url => url);
-            
+        // Get form data
+        function getFormData() {
+            const urls = document.getElementById('urls').value.split('\n').map(u => u.trim()).filter(u => u);
             const selectors = [];
-            scrapeSelectorBuilder.querySelectorAll('.selector-item').forEach(item => {
-                const name = item.querySelector('.selector-name').value.trim();
-                const selector = item.querySelector('.selector-css').value.trim();
-                const attribute = item.querySelector('.selector-attr').value;
+            
+            selectorBuilder.querySelectorAll('.selector-item').forEach(item => {
+                const name = item.querySelector('.sel-name').value.trim();
+                const selector = item.querySelector('.sel-css').value.trim();
+                const attribute = item.querySelector('.sel-attr').value;
                 if (name && selector) {
-                    selectors.push({ name, selector, attribute, multiple: true });
+                    selectors.push({ name, selector, attribute: attribute === 'text' ? 'textContent' : attribute, multiple: true });
                 }
             });
             
             return {
-                startUrls: urls,
-                extractSelectors: selectors,
-                concurrency: parseInt(document.getElementById('scrapeConcurrency').value) || 3,
-                maxRequestsPerCrawl: parseInt(document.getElementById('scrapeMaxRequests').value) || 10,
+                urls,
+                selectors,
+                concurrency: parseInt(document.getElementById('concurrency').value) || 3,
+                delay: parseInt(document.getElementById('delay').value) || 500,
+                followPagination: followPagination.checked,
+                paginationSelector: document.getElementById('paginationSelector').value,
+                maxPages: parseInt(document.getElementById('maxPages').value) || 5,
             };
         }
         
         // Start scraping
-        startScrapeBtn.addEventListener('click', async () => {
-            const formData = getScrapeFormData();
+        startBtn.addEventListener('click', async () => {
+            const data = getFormData();
             
-            if (formData.startUrls.length === 0) {
+            if (data.urls.length === 0) {
                 showToast('Please enter at least one URL', 'error');
                 return;
             }
             
+            startBtn.disabled = true;
+            stopBtn.disabled = false;
+            startTime = Date.now();
+            scrapedData = [];
+            
+            setStatus('running', 'Scraping...');
+            progressBar.style.display = 'block';
+            progressFill.style.width = '0%';
+            resultsBody.innerHTML = '<div class="empty-state"><div class="spinner"></div><p>Starting...</p></div>';
+            exportPanel.style.display = 'none';
+            successCount.textContent = '0';
+            errorCount.textContent = '0';
+            
             try {
-                startScrapeBtn.disabled = true;
-                stopScrapeBtn.disabled = false;
-                startTime = Date.now();
-                
-                updateStatus('running', 'Running...');
-                progressContainer.style.display = 'block';
-                resultsBody.innerHTML = '';
-                statSuccess.textContent = '0';
-                statFailed.textContent = '0';
-                
                 const response = await fetch('/api/scrape/start', {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify(formData),
+                    body: JSON.stringify(data),
                 });
                 
-                const data = await response.json();
+                const result = await response.json();
                 
-                if (data.success) {
-                    currentJobId = data.jobId;
+                if (result.success) {
+                    currentJobId = result.jobId;
                     pollJobStatus();
                 } else {
-                    throw new Error(data.error || 'Failed to start scraping');
+                    throw new Error(result.error);
                 }
             } catch (error) {
                 showToast('Error: ' + error.message, 'error');
-                resetScrapeUI();
+                resetUI();
             }
         });
         
         // Stop scraping
-        stopScrapeBtn.addEventListener('click', async () => {
+        stopBtn.addEventListener('click', async () => {
             if (!currentJobId) return;
             
             try {
                 await fetch(`/api/scrape/stop/${currentJobId}`, { method: 'POST' });
-                updateStatus('stopped', 'Stopped');
+                setStatus('stopped', 'Stopped');
                 clearInterval(pollInterval);
-                resetScrapeUI();
+                resetUI();
             } catch (error) {
-                showToast('Error stopping job', 'error');
+                showToast('Error stopping', 'error');
             }
         });
         
@@ -1029,18 +722,20 @@
                         
                         if (data.status === 'completed' || data.status === 'stopped') {
                             clearInterval(pollInterval);
-                            updateStatus(data.status, data.status === 'completed' ? 'Completed' : 'Stopped');
-                            resetScrapeUI();
+                            setStatus(data.status, data.status === 'completed' ? 'Completed' : 'Stopped');
+                            scrapedData = data.exportData || [];
+                            if (scrapedData.length > 0) exportPanel.style.display = 'block';
+                            resetUI();
                         }
                     }
                 } catch (error) {
-                    console.error('Error polling status:', error);
+                    console.error('Poll error:', error);
                 }
                 
                 // Update time
                 if (startTime) {
                     const elapsed = Math.floor((Date.now() - startTime) / 1000);
-                    statTime.textContent = `${elapsed}s`;
+                    timeElapsed.textContent = `${elapsed}s`;
                 }
             }, 500);
         }
@@ -1049,265 +744,216 @@
         function updateResults(data) {
             const { results, errors, progress } = data;
             
-            // Update stats
-            statSuccess.textContent = progress.completed;
-            statFailed.textContent = progress.failed;
+            successCount.textContent = progress.completed;
+            errorCount.textContent = progress.failed;
             
-            // Update progress bar
             const total = progress.total || 1;
-            const completed = progress.completed + progress.failed;
-            const percent = Math.round((completed / total) * 100);
-            progressFill.style.width = `${percent}%`;
-            progressText.textContent = `${completed} / ${total} URLs processed`;
-            
-            // Update results list
-            resultsBody.innerHTML = '';
+            const done = progress.completed + progress.failed;
+            progressFill.style.width = `${Math.round((done / total) * 100)}%`;
             
             if (results.length === 0 && errors.length === 0) {
-                resultsBody.innerHTML = `
-                    <div class="empty-state">
-                        <div class="spinner" style="margin: 0 auto 1rem;"></div>
-                        <p>Scraping in progress...</p>
-                    </div>
-                `;
+                resultsBody.innerHTML = '<div class="empty-state"><div class="spinner"></div><p>Scraping...</p></div>';
                 return;
             }
             
-            results.forEach(result => {
+            resultsBody.innerHTML = '';
+            
+            results.forEach(r => {
                 const item = document.createElement('div');
                 item.className = 'result-item';
                 item.innerHTML = `
-                    <div class="result-url">${escapeHtml(result.url)}</div>
-                    <div class="result-meta">
-                        <span>Status: ${result.statusCode}</span>
-                        <span>Time: ${result.responseTime}ms</span>
-                    </div>
-                    <div class="result-data">
-                        <pre>${escapeHtml(JSON.stringify(result.extractedData, null, 2))}</pre>
-                    </div>
+                    <div class="result-url">${escapeHtml(r.url)}</div>
+                    <div class="result-meta">Status: ${r.statusCode || 'N/A'} | Time: ${r.responseTime || 0}ms</div>
+                    <div class="result-data"><pre>${escapeHtml(JSON.stringify(r.extractedData, null, 2))}</pre></div>
                 `;
                 resultsBody.appendChild(item);
             });
             
-            errors.forEach(error => {
+            errors.forEach(e => {
                 const item = document.createElement('div');
                 item.className = 'result-item';
                 item.style.borderLeft = '3px solid var(--error)';
                 item.innerHTML = `
-                    <div class="result-url" style="color: var(--error);">${escapeHtml(error.url)}</div>
-                    <div class="result-meta">
-                        <span style="color: var(--error);">Error: ${escapeHtml(error.error)}</span>
-                    </div>
+                    <div class="result-url" style="color:var(--error)">${escapeHtml(e.url)}</div>
+                    <div class="result-meta" style="color:var(--error)">Error: ${escapeHtml(e.error)}</div>
                 `;
                 resultsBody.appendChild(item);
             });
         }
         
-        // Update status badge
-        function updateStatus(status, text) {
-            scrapeStatus.className = `status-badge status-${status}`;
-            scrapeStatus.innerHTML = status === 'running' 
-                ? `<span class="spinner"></span> ${text}`
-                : text;
+        // Export functions
+        document.getElementById('exportJsonBtn').addEventListener('click', () => {
+            downloadFile(JSON.stringify(scrapedData, null, 2), 'scraped-data.json', 'application/json');
+        });
+        
+        document.getElementById('exportCsvBtn').addEventListener('click', async () => {
+            try {
+                const response = await fetch('/api/export/csv', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ data: scrapedData }),
+                });
+                const csv = await response.text();
+                downloadFile(csv, 'scraped-data.csv', 'text/csv');
+            } catch (error) {
+                showToast('Export error', 'error');
+            }
+        });
+        
+        document.getElementById('copyDataBtn').addEventListener('click', () => {
+            navigator.clipboard.writeText(JSON.stringify(scrapedData, null, 2))
+                .then(() => showToast('Copied to clipboard!'))
+                .catch(() => showToast('Copy failed', 'error'));
+        });
+        
+        // Save/Load Config
+        const saveModal = document.getElementById('saveModal');
+        const loadModal = document.getElementById('loadModal');
+        
+        document.getElementById('saveConfigBtn').addEventListener('click', () => {
+            saveModal.classList.remove('hidden');
+            saveModal.style.display = 'flex';
+        });
+        
+        document.getElementById('closeSaveModal').addEventListener('click', () => saveModal.classList.add('hidden'));
+        document.getElementById('cancelSaveBtn').addEventListener('click', () => saveModal.classList.add('hidden'));
+        
+        document.getElementById('confirmSaveBtn').addEventListener('click', async () => {
+            const name = document.getElementById('configName').value.trim();
+            if (!name) {
+                showToast('Please enter a name', 'error');
+                return;
+            }
+            
+            try {
+                const response = await fetch('/api/config/save', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ name, config: getFormData() }),
+                });
+                const result = await response.json();
+                if (result.success) {
+                    showToast('Configuration saved!');
+                    saveModal.classList.add('hidden');
+                    document.getElementById('configName').value = '';
+                } else {
+                    throw new Error(result.error);
+                }
+            } catch (error) {
+                showToast('Save error: ' + error.message, 'error');
+            }
+        });
+        
+        document.getElementById('loadConfigBtn').addEventListener('click', async () => {
+            loadModal.classList.remove('hidden');
+            loadModal.style.display = 'flex';
+            
+            try {
+                const response = await fetch('/api/config/list');
+                const result = await response.json();
+                
+                const configList = document.getElementById('configList');
+                
+                if (result.configs && result.configs.length > 0) {
+                    configList.innerHTML = result.configs.map(c => `
+                        <div class="config-item">
+                            <div>
+                                <div class="config-name">${escapeHtml(c.name)}</div>
+                                <div class="config-date">${new Date(c.createdAt).toLocaleString()}</div>
+                            </div>
+                            <div class="btn-group">
+                                <button class="btn btn-sm btn-primary load-config" data-id="${c.id}">Load</button>
+                                <button class="btn btn-sm btn-danger delete-config" data-id="${c.id}">✕</button>
+                            </div>
+                        </div>
+                    `).join('');
+                } else {
+                    configList.innerHTML = '<div class="empty-state"><p>No saved configurations</p></div>';
+                }
+            } catch (error) {
+                showToast('Error loading configs', 'error');
+            }
+        });
+        
+        document.getElementById('closeLoadModal').addEventListener('click', () => loadModal.classList.add('hidden'));
+        
+        document.getElementById('configList').addEventListener('click', async (e) => {
+            if (e.target.classList.contains('load-config')) {
+                const id = e.target.dataset.id;
+                try {
+                    const response = await fetch(`/api/config/${id}`);
+                    const result = await response.json();
+                    if (result.success) {
+                        applyConfig(result.config);
+                        loadModal.classList.add('hidden');
+                        showToast('Configuration loaded!');
+                    }
+                } catch (error) {
+                    showToast('Load error', 'error');
+                }
+            }
+            
+            if (e.target.classList.contains('delete-config')) {
+                const id = e.target.dataset.id;
+                try {
+                    await fetch(`/api/config/${id}`, { method: 'DELETE' });
+                    e.target.closest('.config-item').remove();
+                    showToast('Configuration deleted');
+                } catch (error) {
+                    showToast('Delete error', 'error');
+                }
+            }
+        });
+        
+        function applyConfig(config) {
+            document.getElementById('urls').value = config.urls.join('\n');
+            document.getElementById('concurrency').value = config.concurrency || 3;
+            document.getElementById('delay').value = config.delay || 500;
+            followPagination.checked = config.followPagination || false;
+            paginationOptions.classList.toggle('hidden', !config.followPagination);
+            document.getElementById('paginationSelector').value = config.paginationSelector || '';
+            document.getElementById('maxPages').value = config.maxPages || 5;
+            
+            // Rebuild selectors
+            selectorBuilder.innerHTML = '';
+            (config.selectors || []).forEach(sel => {
+                const item = document.createElement('div');
+                item.className = 'selector-item';
+                item.innerHTML = `
+                    <input type="text" placeholder="Name" class="sel-name" value="${escapeHtml(sel.name)}">
+                    <input type="text" placeholder="CSS Selector" class="sel-css" value="${escapeHtml(sel.selector)}">
+                    <select class="sel-attr">
+                        <option value="text" ${sel.attribute === 'textContent' ? 'selected' : ''}>Text</option>
+                        <option value="href" ${sel.attribute === 'href' ? 'selected' : ''}>href</option>
+                        <option value="src" ${sel.attribute === 'src' ? 'selected' : ''}>src</option>
+                    </select>
+                    <button class="btn-icon remove-sel">✕</button>
+                `;
+                selectorBuilder.appendChild(item);
+            });
+            
+            if (selectorBuilder.children.length === 0) {
+                document.getElementById('addSelectorBtn').click();
+            }
         }
         
-        // Reset scrape UI
-        function resetScrapeUI() {
-            startScrapeBtn.disabled = false;
-            stopScrapeBtn.disabled = true;
+        // Utility functions
+        function setStatus(status, text) {
+            statusBadge.className = `status-badge status-${status}`;
+            statusBadge.innerHTML = status === 'running' ? `<span class="spinner"></span> ${text}` : text;
+        }
+        
+        function resetUI() {
+            startBtn.disabled = false;
+            stopBtn.disabled = true;
             currentJobId = null;
         }
         
-        // ============================================
-        // TEMPLATE GENERATOR FUNCTIONALITY
-        // ============================================
-        
-        // Add selector row for generator
-        addSelectorBtn.addEventListener('click', () => {
-            addSelectorRow(selectorBuilder);
-        });
-        
-        // Remove selector row
-        selectorBuilder.addEventListener('click', (e) => {
-            if (e.target.classList.contains('remove-selector')) {
-                const items = selectorBuilder.querySelectorAll('.selector-item');
-                if (items.length > 1) {
-                    e.target.closest('.selector-item').remove();
-                }
-            }
-        });
-        
-        // File tabs
-        fileTabs.addEventListener('click', (e) => {
-            if (e.target.classList.contains('file-tab')) {
-                document.querySelectorAll('.file-tab').forEach(t => t.classList.remove('active'));
-                e.target.classList.add('active');
-                currentFile = e.target.dataset.file;
-                updateCodeDisplay();
-            }
-        });
-        
-        // Get generator form data
-        function getFormData() {
-            const startUrls = document.getElementById('startUrls').value
-                .split('\n')
-                .map(url => url.trim())
-                .filter(url => url);
-            
-            const selectors = [];
-            selectorBuilder.querySelectorAll('.selector-item').forEach(item => {
-                const name = item.querySelector('.selector-name').value.trim();
-                const selector = item.querySelector('.selector-css').value.trim();
-                const attribute = item.querySelector('.selector-attr').value;
-                if (name && selector) {
-                    selectors.push({ name, selector, attribute, multiple: false });
-                }
-            });
-            
-            return {
-                startUrls,
-                pageFunctionType: document.getElementById('pageFunctionType').value,
-                language: document.getElementById('language').value,
-                extractSelectors: selectors,
-                concurrency: parseInt(document.getElementById('concurrency').value) || 10,
-                maxRequestsPerCrawl: parseInt(document.getElementById('maxRequestsPerCrawl').value) || 100,
-                useApifyProxy: document.getElementById('useApifyProxy').checked,
-                followLinks: document.getElementById('followLinks').checked,
-            };
-        }
-        
-        // Update code display
-        function updateCodeDisplay() {
-            const fileMap = {
-                'main': 'src/main.js',
-                'input_schema': '.actor/input_schema.json',
-                'package': 'package.json',
-                'readme': 'README.md',
-                'dockerfile': '.actor/Dockerfile',
-            };
-            
-            const lang = document.getElementById('language').value;
-            const ext = lang === 'typescript' ? 'ts' : 'js';
-            document.querySelector('[data-file="main"]').textContent = `main.${ext}`;
-            
-            const fileName = currentFile === 'main' ? `src/main.${ext}` : fileMap[currentFile];
-            const content = generatedFiles[fileName] || '// No content generated yet';
-            
-            codeOutput.textContent = content;
-            codeOutput.className = getLanguageClass(currentFile);
-            hljs.highlightElement(codeOutput);
-        }
-        
-        function getLanguageClass(file) {
-            const map = {
-                'main': 'language-javascript',
-                'input_schema': 'language-json',
-                'package': 'language-json',
-                'readme': 'language-markdown',
-                'dockerfile': 'language-dockerfile',
-            };
-            return map[file] || 'language-plaintext';
-        }
-        
-        // Preview code
-        previewBtn.addEventListener('click', async () => {
-            try {
-                previewBtn.disabled = true;
-                previewBtn.innerHTML = '<span class="spinner"></span> Generating...';
-                
-                const response = await fetch('/api/generate', {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify(getFormData()),
-                });
-                
-                const data = await response.json();
-                
-                if (data.success) {
-                    generatedFiles = data.files;
-                    updateCodeDisplay();
-                    showToast('Template generated!');
-                } else {
-                    showToast(data.error || 'Generation failed', 'error');
-                }
-            } catch (error) {
-                showToast('Error: ' + error.message, 'error');
-            } finally {
-                previewBtn.disabled = false;
-                previewBtn.innerHTML = '👁️ Preview';
-            }
-        });
-        
-        // Download ZIP
-        downloadBtn.addEventListener('click', async () => {
-            try {
-                downloadBtn.disabled = true;
-                downloadBtn.innerHTML = '<span class="spinner"></span> Downloading...';
-                
-                const response = await fetch('/api/generate/zip', {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify(getFormData()),
-                });
-                
-                if (response.ok) {
-                    const blob = await response.blob();
-                    const url = window.URL.createObjectURL(blob);
-                    const a = document.createElement('a');
-                    a.href = url;
-                    a.download = 'actor-template.zip';
-                    document.body.appendChild(a);
-                    a.click();
-                    window.URL.revokeObjectURL(url);
-                    a.remove();
-                    showToast('ZIP downloaded!');
-                } else {
-                    const data = await response.json();
-                    showToast(data.error || 'Download failed', 'error');
-                }
-            } catch (error) {
-                showToast('Error: ' + error.message, 'error');
-            } finally {
-                downloadBtn.disabled = false;
-                downloadBtn.innerHTML = '📦 Download ZIP';
-            }
-        });
-        
-        // Copy code
-        copyBtn.addEventListener('click', () => {
-            navigator.clipboard.writeText(codeOutput.textContent).then(() => {
-                showToast('Copied to clipboard!');
-            }).catch(() => {
-                showToast('Failed to copy', 'error');
-            });
-        });
-        
-        // ============================================
-        // UTILITY FUNCTIONS
-        // ============================================
-        
-        function addSelectorRow(container) {
-            const item = document.createElement('div');
-            item.className = 'selector-item';
-            item.innerHTML = `
-                <input type="text" placeholder="Field name" class="selector-name">
-                <input type="text" placeholder="CSS selector" class="selector-css">
-                <select class="selector-attr">
-                    <option value="textContent">Text</option>
-                    <option value="href">href</option>
-                    <option value="src">src</option>
-                </select>
-                <button type="button" class="btn btn-icon remove-selector" title="Remove">✕</button>
-            `;
-            container.appendChild(item);
-        }
-        
         function showToast(message, type = 'success') {
-            toastMessage.textContent = message;
+            const toast = document.getElementById('toast');
+            document.getElementById('toastMsg').textContent = message;
             toast.className = `toast ${type} show`;
-            setTimeout(() => {
-                toast.classList.remove('show');
-            }, 3000);
+            setTimeout(() => toast.classList.remove('show'), 3000);
         }
         
         function escapeHtml(text) {
@@ -1316,8 +962,17 @@
             return div.innerHTML;
         }
         
-        // Initialize
-        hljs.highlightAll();
+        function downloadFile(content, filename, type) {
+            const blob = new Blob([content], { type });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = filename;
+            document.body.appendChild(a);
+            a.click();
+            URL.revokeObjectURL(url);
+            a.remove();
+        }
     </script>
 </body>
 </html>
